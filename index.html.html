@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Catálogo de flora y fauna silvestre registrada en el Proyecto Alan García, Olmos, Lambayeque, Perú.">
+<title>Biodiversidad | Proyecto Alan García</title>
+<style>
+:root{--forest:#174b38;--leaf:#397653;--sand:#f4f1e8;--ink:#203229;--muted:#68766d;--line:#dce4dc;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:#f8faf7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#103d2c,#286447);color:white;padding:46px 20px 38px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:700;color:#cde3d1}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0}
+header p{max-width:700px;color:#e4eee6;margin:12px 0 0;font-size:1.05rem}
+.location{margin-top:20px;color:#d5e7d9;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-22px}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 6px 20px #173e2910}
+.stat strong{display:block;font-size:1.8rem;color:var(--forest)} .stat span{font-size:.86rem;color:var(--muted)}
+main{padding:30px 0 60px} .intro{max-width:800px;margin:0 auto 26px;text-align:center}
+h2{color:var(--forest);font-size:1.65rem;margin:0 0 8px} .muted{color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 18px}
+input,select{font:inherit;border:1px solid #cbd8ce;border-radius:10px;padding:12px 14px;background:white;color:var(--ink)}
+input{flex:1;min-width:220px} select{min-width:160px}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:154px;transition:.15s}
+.card:hover{border-color:#91b69b;transform:translateY(-2px);box-shadow:0 8px 22px #193e2710}
+.tag{display:inline-block;width:max-content;border-radius:20px;padding:3px 9px;background:#eaf2eb;color:#285c3b;font-size:.75rem;font-weight:700}
+.sciname{font-family:Georgia,serif;font-style:italic;font-size:1.12rem;margin:10px 0 12px;overflow-wrap:anywhere}
+.card button,.action{border:0;background:var(--forest);color:white;border-radius:9px;padding:9px 12px;font:inherit;font-size:.9rem;cursor:pointer;margin-top:auto;width:max-content}
+.card button:hover,.action:hover{background:#286447}
+footer{background:#173e2e;color:#e2ece4;padding:28px 0} footer p{margin:5px 0;color:#d0dfd3;font-size:.9rem}
+.modal{display:none;position:fixed;inset:0;background:#0b2119a8;padding:18px;z-index:5;overflow:auto}
+.modal.open{display:grid;place-items:center}
+.dialog{background:white;border-radius:16px;max-width:650px;width:100%;padding:24px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;right:16px;top:12px;border:0;background:#edf2ed;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+dl{display:grid;grid-template-columns:155px 1fr;gap:10px 14px}dt{font-weight:700;color:#52645a}dd{margin:0;overflow-wrap:anywhere}
+.note{background:#f5f3e9;border-left:4px solid #c6a75b;padding:12px 14px;border-radius:6px;font-size:.88rem;margin-top:18px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:0 15px}header{padding:36px 0}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Catálogo de biodiversidad</div>
+<h1>Flora y Fauna<br>del Proyecto Alan García</h1>
+<p>Conoce las especies silvestres registradas en el ámbito del Proyecto Alan García y descubre la diversidad biológica de los ecosistemas de Olmos.</p>
+<div class="location">Olmos · Lambayeque · Perú</div>
+</div></header>
+<main class="wrap">
+<div class="stats">
+<div class="stat"><strong>53</strong><span>Especies registradas</span></div>
+<div class="stat"><strong>5</strong><span>Grupos del catálogo</span></div>
+<div class="stat"><strong>51</strong><span>Especies de fauna</span></div>
+<div class="stat"><strong>2</strong><span>Especies de flora</span></div>
+</div>
+<section class="intro" style="margin-top:38px">
+<h2>Explora nuestra biodiversidad</h2>
+<p class="muted">Este catálogo reúne exclusivamente especies registradas oficialmente en el proyecto. Busca por nombre científico o filtra por grupo biológico.</p>
+</section>
+<div class="controls">
+<input id="search" type="search" placeholder="Buscar especie por nombre científico…" aria-label="Buscar especie">
+<select id="group" aria-label="Filtrar por grupo">
+<option value="">Todos los grupos</option><option>Anfibios</option><option>Aves</option><option>Mamíferos</option><option>Reptiles</option><option>Flora</option>
+</select>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="catalog"></div>
+</main>
+<footer><div class="wrap"><strong>Proyecto Alan García · Biodiversidad</strong>
+<p>Plataforma de divulgación de flora y fauna silvestre registrada en el proyecto.</p>
+<p>La titularidad y gestión de la plataforma corresponden institucionalmente al proyecto. La administración inicial estará a cargo del responsable designado.</p>
+</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+<div class="dialog"><button class="close" onclick="closeDetail()" aria-label="Cerrar">×</button>
+<div class="tag" id="detailGroup"></div><h2 id="detailTitle" class="sciname"></h2>
+<dl><dt>Grupo biológico</dt><dd id="dGroup"></dd><dt>Categoría nacional</dt><dd id="dNational"></dd><dt>UICN</dt><dd id="dIucn"></dd><dt>CITES</dt><dd id="dCites"></dd><dt>Endemismo</dt><dd id="dEndemism"></dd></dl>
+<div class="note">La información de conservación se muestra según los datos incorporados al inventario. Los campos pendientes deben verificarse con sus fuentes oficiales antes de completar la publicación científica.</div>
+<button class="action" onclick="copySpeciesLink()">Copiar enlace de esta ficha</button>
+</div></div>
+<script>
+const species=[{"group": "Anfibios", "name": "Rhinella bella", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Anfibios", "name": "Engystomops pustulatus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Anfibios", "name": "Leptodactylus labrosus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Amazilis amazilia", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Cathartes aura", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Coragyps atratus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Anarhynchus collaris", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Himantopus mexicanus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Actitis macularius", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Columba livia", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Columbina cruziana", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Zenaida meloda", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Crotophaga sulcirostris", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Tapera naevia", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Caracara plancus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Pheucticus chrysogaster", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Furnarius cinnamomeus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Synallaxis stictothorax", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Dives warczewiczi", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Leistes bellicosus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Mimus longicaudatus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Polioptila bilineata", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Thamnophilus bernardi", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Conirostrum cinereum", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Saltator striatipectus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Sicalis flaveola", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Sicalis olivascens", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Thraupis episcopus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Campylorhynchus fasciatus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Camptostoma sclateri", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Myiodynastes bairdii", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Tyrannus melancholicus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Ardea ibis", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Butorides striata", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Nycticorax nycticorax", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Forpus coelestis", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Aves", "name": "Charadrius vociferus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Mamíferos", "name": "Didelphis marsupialis", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Mamíferos", "name": "Mus musculus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Mastigodryas heathii", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Oxybelis aeneus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Pseudalsophis elegans", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Tantilla capistrata", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Iguana iguana", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Epictia subcrotilla", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Phyllodactylus kofordi", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Phyllodactylus reissii", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Callopistes flavipunctatus", "national": "Casi Amenazado (NT) — D.S. N.º 004-2014-MINAGRI", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Dicrodon guttulatum", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Medopheos edracanthus", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Reptiles", "name": "Microlophus occipitalis", "national": "No consignada todavía", "iucn": "Pendiente de verificación", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Flora", "name": "Neltuma pallida", "national": "Vulnerable (VU) — D.S. N.º 043-2006-AG", "iucn": "Preocupación Menor (LC)", "cites": "Pendiente de verificación", "endemism": "No endémica"}, {"group": "Flora", "name": "Vachellia macracantha", "national": "Casi Amenazado (NT) — D.S. N.º 043-2006-AG", "iucn": "Preocupación Menor (LC)", "cites": "Pendiente de verificación", "endemism": "No endémica"}];
+const catalog=document.getElementById('catalog'), search=document.getElementById('search'), group=document.getElementById('group'), count=document.getElementById('count');
+function render(){
+ const q=search.value.trim().toLowerCase(), g=group.value;
+ const filtered=species.filter(s=>(!g||s.group===g)&&s.name.toLowerCase().includes(q));
+ catalog.innerHTML=filtered.map(s=>`<article class="card"><span class="tag">${s.group}</span><div class="sciname">${s.name}</div><button onclick="showDetail('${s.name}')">Ver ficha</button></article>`).join('');
+ count.textContent=`${filtered.length} de ${species.length} especies`;
+}
+function showDetail(name){
+ const s=species.find(x=>x.name===name); if(!s)return;
+ document.getElementById('detailGroup').textContent=s.group;
+ document.getElementById('detailTitle').textContent=s.name;
+ document.getElementById('dGroup').textContent=s.group;
+ document.getElementById('dNational').textContent=s.national;
+ document.getElementById('dIucn').textContent=s.iucn;
+ document.getElementById('dCites').textContent=s.cites;
+ document.getElementById('dEndemism').textContent=s.endemism;
+ location.hash=encodeURIComponent(s.name);
+ document.getElementById('modal').classList.add('open');
+}
+function closeDetail(){document.getElementById('modal').classList.remove('open')}
+function copySpeciesLink(){
+ const url=location.href.split('#')[0]+location.hash;
+ if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>alert('Enlace copiado.'));
+ else alert(url);
+}
+search.addEventListener('input',render);group.addEventListener('change',render);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDetail()});
+render();
+</script></body></html>
